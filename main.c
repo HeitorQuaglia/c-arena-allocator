@@ -53,9 +53,13 @@ int main(void) {
     person->name = name_in_arena;
     person->age = age;
 
-    printf("Hi %s! now we  Enter the number of integers to allocate: ", person->name);
+    printf("Hi %s! now we will ask you to enter some integers, and we will calculate the median and average for you.\n", person->name);
+    printf("Enter the number of integers to allocate: ");
+    
     int count;
     scanf("%d", &count);
+
+    arena_temp temp = arena_temp_begin(arena);
     int* numbers = PUSH_ARRAY(arena, int, count);
 
     printf("Enter %d integers:\n", count);
@@ -77,6 +81,8 @@ int main(void) {
         sum += numbers[i];
     }
     double average = sum / count;
+
+    arena_temp_end(temp);
 
     printf("Median: %.2f\n", median);
     printf("Average: %.2f\n", average);

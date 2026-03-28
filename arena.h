@@ -62,6 +62,16 @@ typedef struct {
     u64 pos;
 } mem_arena;
 
+
+/*
+    The arena_temp structure is used to store a temporary state of the arena, including a pointer to the arena and the current position. 
+    This can be useful for saving and restoring the state of the arena during complex operations or when working with multiple arenas.
+*/
+typedef struct {
+    mem_arena* arena;
+    u64 pos;
+} arena_temp;
+
 /*
     Arena allocator functions 
      - arena_create: Initializes a new memory arena with the specified capacity.
@@ -78,5 +88,7 @@ void* arena_push(mem_arena* arena, u64 size, b32 non_zero);
 void arena_pop(mem_arena* arena, u64 size);
 void arena_pop_to(mem_arena* arena, u64 pos);
 void arena_clear(mem_arena* arena);
+arena_temp arena_temp_begin(mem_arena* arena);
+void arena_temp_end(arena_temp temp);
 
 #endif /* ARENA_H */
