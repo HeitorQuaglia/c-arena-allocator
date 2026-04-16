@@ -8,7 +8,7 @@ An arena allocator is a memory management technique that allows for efficient al
 It works by allocating a large block of memory (the arena) and then carving out smaller pieces of it as needed. 
 When the arena is no longer needed, the entire block can be deallocated at once, which can be much faster than individually freeing each piece of memory.
 */
-#include "arena.h"
+#include "arena_allocator.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>

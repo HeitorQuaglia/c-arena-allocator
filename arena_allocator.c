@@ -1,4 +1,4 @@
-#include "arena.h"
+#include "arena_allocator.h"
 
 mem_arena* arena_create(u64 capacity) {
     _Static_assert((ARENA_ALIGNMENT & (ARENA_ALIGNMENT - 1)) == 0, "Alignment must be power of 2");
